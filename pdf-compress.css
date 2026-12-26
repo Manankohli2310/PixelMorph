@@ -1,0 +1,88 @@
+/* PDF Compressor. Load AFTER pdf.css (reuses its theme variables). */
+#sectionCompress { padding-top: 20px; }
+
+.upload-zone.dragging { border-color: var(--pink-primary); background: rgba(249, 115, 22, 0.08); }
+.upload-zone:focus-visible,
+.level-card:focus-within,
+.check-row input:focus-visible { box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.45); }
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.level-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: rgba(20, 19, 13, 0.8);
+    cursor: pointer;
+}
+.level-card input { position: absolute; opacity: 0; pointer-events: none; }
+.level-card strong { font-size: 14px; color: #fff; }
+.level-card span { font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); }
+.level-card:has(input:checked) {
+    border-color: var(--pink-primary);
+    background: rgba(249, 115, 22, 0.16);
+}
+.level-card:has(input:checked) strong { color: var(--purple-light); }
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.check-row input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: grid;
+    place-content: center;
+    border: 2px solid rgba(249, 115, 22, 0.5);
+    border-radius: 50%;
+    background: #14130d;
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+.check-row input:hover { border-color: var(--pink-primary); }
+.check-row input:checked {
+    border-color: transparent;
+    background: var(--gradient-purple) border-box;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+.check-row input:checked::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#cOutName { width: 100%; user-select: text; -webkit-user-select: text; }
+
+.c-result {
+    margin: 16px 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--purple-light);
+}
+
+@media (max-width: 640px) {
+    .mode-tabs { display: flex; width: 100%; gap: 4px; }
+    .mode-tab { flex: 1; justify-content: center; padding: 9px 6px; font-size: 12.5px; }
+}
+
+.check-row input:checked:focus-visible { box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.45); }
