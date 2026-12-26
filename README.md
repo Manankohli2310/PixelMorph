@@ -139,11 +139,11 @@ Convert images between supported formats with an improved interface and streamli
 
 ![V2 Image Converter](assets/ImageConverterV2.png)
 
-### 2. Image to PDF Converter
+### 2. Document & PDF Studio
 
-Transform images into PDF documents through an improved conversion experience. Or PDF To Images
+Transform images into PDF documents through an improved conversion experience. Or PDF To Images. Or Compress your PDFs.
 
-![V2 Image to PDF](assets/ImgToPDFV2.png)
+![V2 Document & PDF Studio](assets/Document&PDFStudioV2.png)
 
 ### 3. Image Resizer & Compressor
 
