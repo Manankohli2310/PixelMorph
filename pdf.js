@@ -787,8 +787,7 @@ async function processPdfFile(file) {
             canvas.height = viewport.height;
             const ctx = canvas.getContext('2d');
 
-            await page.render({ canvasContext: ctx, viewport }).promise;
-
+            await page.render({ canvasContext: ctx, viewport, intent: 'print' }).promise;
             const dataUrl = canvas.toDataURL('image/png');
             extractedPdfPages.push({ pageNum, canvas, dataUrl });
 

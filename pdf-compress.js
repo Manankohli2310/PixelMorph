@@ -220,7 +220,7 @@ async function compressPages(bytes, { gray, strip }, progress) {
         canvas.width = Math.floor(viewport.width);
         canvas.height = Math.floor(viewport.height);
         const ctx = canvas.getContext('2d');
-        await page.render({ canvasContext: ctx, viewport, background: '#ffffff' }).promise;
+        await page.render({ canvasContext: ctx, viewport, background: '#ffffff', intent: 'print' }).promise;
         if (gray) makeGray(ctx, canvas.width, canvas.height);
         const img = await out.embedJpg(await toJpeg(canvas, 0.5));
         out.addPage([size.width, size.height])
